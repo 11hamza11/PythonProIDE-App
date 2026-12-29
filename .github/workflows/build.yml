@@ -19,12 +19,13 @@ jobs:
             git zip unzip openjdk-17-jdk python3-pip python3-venv \
             autoconf libtool pkg-config zlib1g-dev libncurses5-dev \
             libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev \
-            automake build-essential ccache
+            automake build-essential ccache gettext autopoint
 
-      - name: Setup Python & Buildozer (Cython < 3)
+      - name: Setup Python & Buildozer
         run: |
-          python3 -m pip install --upgrade pip setuptools wheel
-          python3 -m pip install "cython==0.29.36" buildozer
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "setuptools<70" wheel "cython==0.29.36" buildozer
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Cache Buildozer directory
         uses: actions/cache@v4
@@ -32,13 +33,13 @@ jobs:
           path: |
             .buildozer
             ~/.buildozer
-          key: buildozer-ubuntu22-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v3-ubuntu22-${{ hashFiles('buildozer.spec') }}
 
       - name: Build Android APK
         env:
           JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
         run: |
-          yes | buildozer -v android debug
+          buildozer -v android debug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
