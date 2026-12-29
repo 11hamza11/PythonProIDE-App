@@ -7,7 +7,7 @@ source.include_exts = py,png,jpg,kv,atlas
 icon.filename = %(source.dir)s/icon.png
 version = 1.0.0
 
-requirements = python3,kivy,numpy,pillow,requests,urllib3,certifi,idna,charset-normalizer,pygments
+requirements = python3,kivy==2.3.0,numpy,pillow,requests,urllib3,certifi,idna,charset-normalizer,pygments
 
 orientation = portrait
 fullscreen = 0
